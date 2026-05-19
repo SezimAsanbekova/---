@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | Luxury Jewelry</title>
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- 🌟 HEADER -->
+    <header class="header">
+        <div class="logo">💎 LUXURY</div>
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="about.html">О нас</a>
+            <a href="contact.html">Контакты</a>
+        </nav>
+        <div class="cart-icon" id="cartIcon">
+            🛒 <span id="cart-count">0</span>
+        </div>
+        <div class="burger" id="burger">☰</div>
+    </header>
+
+    <!-- 🌌 HERO CONTACT -->
+    <section class="contact-hero">
+        <div class="contact-hero-content">
+            <h1>Свяжитесь с нами</h1>
+            <p>Мы всегда рады помочь и ответить на ваши вопросы ✨</p>
+        </div>
+    </section>
+
+    <!-- 📞 CONTACT SECTION -->
+    <section class="contact-main">
+        <div class="contact-container">
+            <!-- Контактная информация -->
+            <div class="contact-info-card">
+                <h2>Контактная информация</h2>
+                <div class="info-item">
+                    <span class="info-icon">📍</span>
+                    <div>
+                        <h3>Адрес</h3>
+                        <p>г. Бишкек, ул. Ювелирная, 15</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">📞</span>
+                    <div>
+                        <h3>Телефон</h3>
+                        <p>+996 555 123 456</p>
+                        <p>+996 700 789 012</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">✉️</span>
+                    <div>
+                        <h3>Email</h3>
+                        <p>info@luxuryjewelry.kg</p>
+                        <p>support@luxuryjewelry.kg</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🕒</span>
+                    <div>
+                        <h3>Режим работы</h3>
+                        <p>Понедельник - Воскресенье</p>
+                        <p>10:00 - 20:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Форма обратной связи -->
+            <form id="contactForm" class="contact-form">
+                <h2>Напишите нам</h2>
+                <div class="form-row">
+                    <input type="text" id="contactName" placeholder="Ваше имя" required>
+                    <input type="tel" id="contactPhone" placeholder="Ваш телефон">
+                </div>
+                <input type="email" id="contactEmail" placeholder="Ваш Email" required>
+                <textarea id="contactMessage" placeholder="Ваше сообщение" rows="5" required></textarea>
+                <button type="submit" class="submit-btn">Отправить сообщение ✨</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 🗺️ MAP SECTION -->
+    <section class="map-section">
+        <h2>Мы на карте</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2924.204605224565!2d74.569142!3d42.874623!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x389ec8c4a3e8f2a7%3A0x4b6a8f9c8e5d3c7a!2z0JHQuNGI0LrQtdC6!5e0!3m2!1sru!2skg!4v1700000000000!5m2!1sru!2skg" width="100%" height="350" style="border:0; border-radius:15px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+   
+
+    <!-- 🧺 CART MODAL -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-cart" id="closeCart">✖</span>
+            <h2>Корзина</h2>
+            <div id="cartItems"></div>
+            <h3>Итог: <span id="totalPrice">0</span> сом</h3>
+            <button class="checkout-btn">Оформить заказ</button>
+        </div>
+    </div>
+
+    <!-- ⚡ FOOTER -->
+    <footer class="footer">
+        <h3>💎 Luxury Jewelry</h3>
+        <p>📍 Бишкек, Кыргызстан</p>
+        <p>📞 +996 555 123 456</p>
+        <div class="socials">
+            <span>Instagram</span>
+            <span>Facebook</span>
+            <span>TikTok</span>
+        </div>
+        <p>© 2026 Все права защищены</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="js/script.js"></script>
+    <script>
+        // Обработка формы контактов
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('contactName')?.value.trim();
+                const phone = document.getElementById('contactPhone')?.value.trim();
+                const email = document.getElementById('contactEmail')?.value.trim();
+                const message = document.getElementById('contactMessage')?.value.trim();
+                
+                if (!name) {
+                    alert('Пожалуйста, введите ваше имя!');
+                    return;
+                }
+                if (!email) {
+                    alert('Пожалуйста, введите ваш Email!');
+                    return;
+                }
+                if (!message) {
+                    alert('Пожалуйста, введите ваше сообщение!');
+                    return;
+                }
+                
+                alert(`✅ Сообщение отправлено!\n\n📋 Ваши данные:\n👤 Имя: ${name}\n📞 Телефон: ${phone || 'не указан'}\n📧 Email: ${email}\n\n💬 Сообщение: ${message}\n\n✨ Наши менеджеры свяжутся с вами в ближайшее время!`);
+                
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+
+</html>

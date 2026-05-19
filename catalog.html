@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог | Luxury Jewelry</title>
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- 🌟 HEADER -->
+    <header class="header">
+        <div class="logo">💎 LUXURY</div>
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="about.html">О нас</a>
+            <a href="contact.html">Контакты</a>
+        </nav>
+        <div class="cart-icon" id="cartIcon">
+            🛒 <span id="cart-count">0</span>
+        </div>
+        <div class="burger" id="burger">☰</div>
+    </header>
+
+    <!-- 🌌 HERO SECTION -->
+    <section class="catalog-hero">
+        <div class="hero-content-new">
+            <h1>ЭЛЕГАНТНЫЕ <span>УКРАШЕНИЯ</span></h1>
+            <a href="#" class="shop-btn">Сделать покупки</a>
+        </div>
+    </section>
+
+    <!-- 💎 КАТЕГОРИИ ТОВАРОВ (горизонтальные ряды) -->
+    
+    <!-- БРАСЛЕТЫ -->
+    <section class="category-row">
+        <div class="category-header">
+            <h2>✨ БРАСЛЕТЫ</h2>
+            <a href="#" class="view-all">Смотреть все →</a>
+        </div>
+        <div class="horizontal-scroll" id="bracelet-row"></div>
+    </section>
+
+    <!-- КОЛЬЦА -->
+    <section class="category-row">
+        <div class="category-header">
+            <h2>💍 КОЛЬЦА</h2>
+            <a href="#" class="view-all">Смотреть все →</a>
+        </div>
+        <div class="horizontal-scroll" id="ring-row"></div>
+    </section>
+
+    <!-- ОЖЕРЕЛЬЯ -->
+    <section class="category-row">
+        <div class="category-header">
+            <h2>📿 ОЖЕРЕЛЬЯ</h2>
+            <a href="#" class="view-all">Смотреть все →</a>
+        </div>
+        <div class="horizontal-scroll" id="necklace-row"></div>
+    </section>
+
+    <!-- СЕРЬГИ -->
+    <section class="category-row">
+        <div class="category-header">
+            <h2>👂 СЕРЬГИ</h2>
+            <a href="#" class="view-all">Смотреть все →</a>
+        </div>
+        <div class="horizontal-scroll" id="earring-row"></div>
+    </section>
+
+    <!-- ПОДВЕСКИ -->
+    <section class="category-row">
+        <div class="category-header">
+            <h2>💎 ПОДВЕСКИ</h2>
+            <a href="#" class="view-all">Смотреть все →</a>
+        </div>
+        <div class="horizontal-scroll" id="pendant-row"></div>
+    </section>
+
+    <!-- 📧 ПОДПИСКА И КОНТАКТЫ -->
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <div class="newsletter-box">
+                <h2>ПОДПИШИТЕСЬ НА НОВОСТИ</h2>
+                <div class="subscribe-form">
+                    <input type="email" placeholder="Ваш email">
+                    <button>→</button>
+                </div>
+            </div>
+            <div class="app-box">
+                <h2>СКАЧАЙТЕ ПРИЛОЖЕНИЕ</h2>
+                <p>Наше приложение</p>
+            </div>
+            <div class="contact-box">
+                <h2>КОНТАКТЫ</h2>
+                <p>г. Бишкек, Кыргызстан</p>
+                <p>+996 555 123 456</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🧺 CART MODAL с ФОРМОЙ -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-cart" id="closeCart">✖</span>
+            <h2>Корзина</h2>
+            <div id="cartItems"></div>
+            <h3>Итог: <span id="totalPrice">0</span> сом</h3>
+            
+            <!-- ФОРМА ОФОРМЛЕНИЯ ЗАКАЗА -->
+            <div id="checkoutForm" style="display: none;">
+                <h3 style="margin-top: 20px; color: #2c1810;">Ваши данные</h3>
+                <div class="form-group">
+                    <input type="text" id="firstName" placeholder="Имя" class="checkout-input">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="lastName" placeholder="Фамилия" class="checkout-input">
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" placeholder="+996 ___ ___ ___" class="checkout-input">
+                </div>
+            </div>
+            
+            <button class="checkout-btn" id="checkoutBtn">Оформить заказ</button>
+            <button class="submit-order-btn" id="submitOrderBtn" style="display: none;">Подтвердить заказ</button>
+        </div>
+    </div>
+
+    <!-- ⚡ FOOTER -->
+    <footer class="footer">
+        <h3>💎 Luxury Jewelry</h3>
+        <p>📍 Бишкек, Кыргызстан</p>
+        <p>📞 +996 555 123 456</p>
+        <div class="socials">
+            <span>Instagram</span>
+            <span>Facebook</span>
+            <span>TikTok</span>
+        </div>
+        <p>© 2026 Все права защищены</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
