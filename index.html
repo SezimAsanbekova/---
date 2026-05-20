@@ -22,6 +22,13 @@
             <a href="about.html">О нас</a>
             <a href="contact.html">Контакты</a>
         </nav>
+        
+        <!-- КНОПКИ АВТОРИЗАЦИИ -->
+        <div class="auth-buttons">
+            <button id="loginBtn" class="auth-btn">Вход</button>
+            <button id="registerBtn" class="auth-btn">Регистрация</button>
+        </div>
+        
         <div class="cart-icon" id="cartIcon">
             🛒 <span id="cart-count">0</span>
         </div>
@@ -53,6 +60,17 @@
         </div>
     </section>
 
+    <!-- ЗАДАНИЕ 1.1: КНОПКА СО СКИДКОЙ -->
+    <section class="task-section">
+        <div class="container">
+            <h2>🎁 Специальное предложение</h2>
+            <div id="specialBlock" class="special-block">
+                Нажми на кнопку, чтобы узнать скидку!
+            </div>
+            <button id="discountBtn" class="discount-btn">Узнать скидку</button>
+        </div>
+    </section>
+
     <!-- 🌟 ABOUT SHORT -->
     <section class="about-preview">
         <div class="about-text">
@@ -61,7 +79,33 @@
             <a href="about.html" class="btn">Подробнее</a>
         </div>
         <div class="about-image">
-            <img src="images/433228ba0574e639f8c63a76c7f25760.jpg" alt="Luxury jewelry showcase">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600" alt="Luxury jewelry showcase">
+        </div>
+    </section>
+
+    <!-- ЗАДАНИЕ 1.2: ВСПЛЫТИЕ СОБЫТИЙ -->
+    <section class="bubble-section">
+        <div class="container">
+            <h2>📢 Тест всплытия событий</h2>
+            <div class="parent-block" id="parentBlock">
+                <p>🔵 Родительский блок (нажми на меня)</p>
+                <button id="childBtn" class="child-btn">🟢 Нажми на меня</button>
+                <p id="eventLog" class="event-log"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ЛАБОРАТОРНАЯ РАБОТА 9: ПОСТЫ С JSONPLACEHOLDER ========== -->
+    <!-- ========== ЛАБОРАТОРНАЯ РАБОТА 9: ПОСТЫ С JSONPLACEHOLDER ========== -->
+    <section class="posts-section">
+        <div class="container">
+            <h2>📰 Ювелирные новости</h2>
+            <div id="postsContainer" class="posts-grid"></div>
+            <div id="loadingIndicator" class="loading-indicator" style="display: none;">⏳ Загрузка новостей...</div>
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <button id="loadMoreBtn" class="load-more-btn">📥 Загрузить ещё</button>
+                <button id="resetNewsBtn" class="reset-news-btn">🔄 Восстановить новости</button>
+            </div>
         </div>
     </section>
 
@@ -73,6 +117,16 @@
             <div id="cartItems"></div>
             <h3>Итог: <span id="totalPrice">0</span> сом</h3>
             <button class="checkout-btn">Оформить заказ</button>
+        </div>
+    </div>
+
+    <!-- 👤 МОДАЛЬНОЕ ОКНО ПРОФИЛЯ -->
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-modal-content">
+            <span class="close-profile" id="closeProfileModal">&times;</span>
+            <h2>👤 Личный кабинет</h2>
+            <div id="profileInfo"></div>
+            <button id="logoutFromProfile" class="logout-profile-btn">Выйти из аккаунта</button>
         </div>
     </div>
 
@@ -91,7 +145,6 @@
 
     <!-- JS -->
     <script src="js/script.js"></script>
-
 </body>
 
 </html>

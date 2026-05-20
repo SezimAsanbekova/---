@@ -22,6 +22,13 @@
             <a href="about.html">О нас</a>
             <a href="contact.html">Контакты</a>
         </nav>
+        
+        <!-- 🆕 КНОПКИ АВТОРИЗАЦИИ (такие же как на главной) -->
+        <div class="auth-buttons">
+            <button id="loginBtn" class="auth-btn">Вход</button>
+            <button id="registerBtn" class="auth-btn">Регистрация</button>
+        </div>
+        
         <div class="cart-icon" id="cartIcon">
             🛒 <span id="cart-count">0</span>
         </div>
@@ -129,6 +136,16 @@
             
             <button class="checkout-btn" id="checkoutBtn">Оформить заказ</button>
             <button class="submit-order-btn" id="submitOrderBtn" style="display: none;">Подтвердить заказ</button>
+        </div>
+    </div>
+
+    <!-- 👤 МОДАЛЬНОЕ ОКНО ПРОФИЛЯ -->
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-modal-content">
+            <span class="close-profile" id="closeProfileModal">&times;</span>
+            <h2>👤 Личный кабинет</h2>
+            <div id="profileInfo"></div>
+            <button id="logoutFromProfile" class="logout-profile-btn">Выйти из аккаунта</button>
         </div>
     </div>
 
