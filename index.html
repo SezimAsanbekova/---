@@ -21,6 +21,7 @@
             <a href="catalog.html">Каталог</a>
             <a href="about.html">О нас</a>
             <a href="contact.html">Контакты</a>
+            <a href="#" id="todoNavLink">📝 To-Do</a>
         </nav>
         
         <!-- КНОПКИ АВТОРИЗАЦИИ -->
@@ -116,7 +117,13 @@
             <h2>Корзина</h2>
             <div id="cartItems"></div>
             <h3>Итог: <span id="totalPrice">0</span> сом</h3>
-            <button class="checkout-btn">Оформить заказ</button>
+            <div id="checkoutForm" style="display:none; margin-top:15px;">
+                <input type="text" id="firstName" class="checkout-input" placeholder="Имя" style="width:100%;padding:10px 14px;margin-bottom:8px;border:2px solid #e0d5c5;border-radius:10px;font-family:'Cinzel',serif;font-size:14px;outline:none;">
+                <input type="text" id="lastName" class="checkout-input" placeholder="Фамилия" style="width:100%;padding:10px 14px;margin-bottom:8px;border:2px solid #e0d5c5;border-radius:10px;font-family:'Cinzel',serif;font-size:14px;outline:none;">
+                <input type="tel" id="phone" class="checkout-input" placeholder="+996 700 000 000" style="width:100%;padding:10px 14px;margin-bottom:8px;border:2px solid #e0d5c5;border-radius:10px;font-family:'Cinzel',serif;font-size:14px;outline:none;">
+            </div>
+            <button id="checkoutBtn" class="checkout-btn">Оформить заказ</button>
+            <button id="submitOrderBtn" class="checkout-btn" style="display:none; background:#2e7d32; color:white;">✅ Подтвердить заказ</button>
         </div>
     </div>
 
@@ -127,6 +134,57 @@
             <h2>👤 Личный кабинет</h2>
             <div id="profileInfo"></div>
             <button id="logoutFromProfile" class="logout-profile-btn">Выйти из аккаунта</button>
+        </div>
+    </div>
+
+    <!-- ========== ОТЗЫВЫ ========== -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2>💬 Отзывы покупателей</h2>
+            <div id="reviewsContainer" class="reviews-grid"></div>
+            <div class="review-form-wrap">
+                <h3>✍️ Оставить отзыв</h3>
+                <form id="reviewForm" class="review-form" novalidate>
+                    <input type="text" id="reviewName" class="review-input" placeholder="Ваше имя" maxlength="50">
+                    <div class="review-error" id="reviewNameError"></div>
+                    <textarea id="reviewText" class="review-textarea" placeholder="Ваш отзыв..." maxlength="300"></textarea>
+                    <div class="review-error" id="reviewTextError"></div>
+                    <div class="review-rating-row">
+                        <label>Оценка:</label>
+                        <select id="reviewRating" class="review-select">
+                            <option value="5">⭐⭐⭐⭐⭐ — Отлично</option>
+                            <option value="4">⭐⭐⭐⭐ — Хорошо</option>
+                            <option value="3">⭐⭐⭐ — Нормально</option>
+                            <option value="2">⭐⭐ — Плохо</option>
+                            <option value="1">⭐ — Ужасно</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="review-submit-btn">💌 Отправить отзыв</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TO-DO LIST МОДАЛЬНОЕ ОКНО ========== -->
+    <div class="todo-modal" id="todoModal">
+        <div class="todo-modal-content">
+            <span class="close-todo" id="closeTodoModal">&times;</span>
+            <div class="todo-section">
+                <h3>� To-Do List</h3>
+                <form id="todoForm" class="todo-form" novalidate>
+                    <div class="todo-input-row">
+                        <input type="text" id="todoInput" class="todo-input" placeholder="Введите задачу..." maxlength="100">
+                        <button type="submit" class="todo-add-btn">＋ Добавить</button>
+                    </div>
+                    <div class="todo-error" id="todoError"></div>
+                </form>
+                <ul id="todoList" class="todo-list"></ul>
+                <div class="todo-footer-row">
+                    <span id="todoStats" class="todo-stats"></span>
+                    <button id="loadSampleTasksBtn" class="load-tasks-btn">📥 Загрузить примеры</button>
+                    <div id="todoLoadingMsg" class="todo-loading" style="display:none;">⏳ Загрузка...</div>
+                </div>
+            </div>
         </div>
     </div>
 

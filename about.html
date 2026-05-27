@@ -21,6 +21,7 @@
             <a href="catalog.html">Каталог</a>
             <a href="about.html">О нас</a>
             <a href="contact.html">Контакты</a>
+            <a href="#" id="todoNavLink">📝 To-Do</a>
         </nav>
         
         <!-- 🆕 КНОПКИ АВТОРИЗАЦИИ -->
@@ -163,6 +164,29 @@
             <h2>👤 Личный кабинет</h2>
             <div id="profileInfo"></div>
             <button id="logoutFromProfile" class="logout-profile-btn">Выйти из аккаунта</button>
+        </div>
+    </div>
+
+    <!-- ========== TO-DO LIST МОДАЛЬНОЕ ОКНО ========== -->
+    <div class="todo-modal" id="todoModal">
+        <div class="todo-modal-content">
+            <span class="close-todo" id="closeTodoModal">&times;</span>
+            <div class="todo-section">
+                <h3>📝 To-Do List</h3>
+                <form id="todoForm" class="todo-form" novalidate>
+                    <div class="todo-input-row">
+                        <input type="text" id="todoInput" class="todo-input" placeholder="Введите задачу..." maxlength="100">
+                        <button type="submit" class="todo-add-btn">＋ Добавить</button>
+                    </div>
+                    <div class="todo-error" id="todoError"></div>
+                </form>
+                <ul id="todoList" class="todo-list"></ul>
+                <div class="todo-footer-row">
+                    <span id="todoStats" class="todo-stats"></span>
+                    <button id="loadSampleTasksBtn" class="load-tasks-btn">📥 Загрузить примеры</button>
+                    <div id="todoLoadingMsg" class="todo-loading" style="display:none;">⏳ Загрузка...</div>
+                </div>
+            </div>
         </div>
     </div>
 

@@ -189,8 +189,6 @@ function submitOrder() {
     const total = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
     const itemsList = cart.map(item => `${item.name} - ${item.quantity} шт. (${(item.price * (item.quantity || 1)).toLocaleString()} сом)`).join("\n");
     
-    alert(`✅ ЗАКАЗ ОФОРМЛЕН!\n\n📋 Данные клиента:\n👤 Имя: ${firstName}\n👤 Фамилия: ${lastName}\n📞 Телефон: ${phone}\n\n🛍 Товары:\n${itemsList}\n\n💰 Итог: ${total.toLocaleString()} сом\n\n📞 Наши менеджеры свяжутся с вами в ближайшее время!`);
-    
     // Очищаем корзину
     cart = [];
     saveCart();
@@ -209,6 +207,9 @@ function submitOrder() {
     
     // Обновляем отображение корзины
     renderCart();
+
+    // Открываем To-Do List модалку вместо alert
+    openTodoModal();
 }
 
 // ========== АВТОФОРМАТ ТЕЛЕФОНА ==========
@@ -792,7 +793,375 @@ document.addEventListener("DOMContentLoaded", function() {
     window.addEventListener("click", (e) => {
         const authModal = document.getElementById("authModal");
         const profileModal = document.getElementById("profileModal");
+        const todoModal = document.getElementById("todoModal");
         if (e.target === authModal) closeAuthModalFunc();
         if (e.target === profileModal) closeProfileModal();
+        if (e.target === todoModal) closeTodoModal();
     });
+
+    initTodoList();
+    initReviews();
 });
+
+// ========== TO-DO LIST ==========
+let todos = JSON.parse(localStorage.getItem("luxuryTodos")) || [];
+
+function saveTodos() {
+    localStorage.setItem("luxuryTodos", JSON.stringify(todos));
+}
+
+function renderTodos() {
+    const list = document.getElementById("todoList");
+    const stats = document.getElementById("todoStats");
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    if (todos.length === 0) {
+        list.innerHTML = "<li style='text-align:center; color:#bbb; padding:16px 0; font-size:14px;'>Список задач пуст</li>";
+    } else {
+        todos.forEach((task) => {
+            const li = document.createElement("li");
+            li.classList.add("todo-item");
+            if (task.done) li.classList.add("completed");
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.classList.add("todo-checkbox");
+            checkbox.checked = task.done;
+            checkbox.addEventListener("change", () => toggleTodo(task.id));
+
+            const span = document.createElement("span");
+            span.classList.add("todo-text");
+            span.textContent = task.text;
+
+            const delBtn = document.createElement("button");
+            delBtn.classList.add("todo-delete-btn");
+            delBtn.textContent = "🗑";
+            delBtn.title = "Удалить задачу";
+            delBtn.addEventListener("click", () => deleteTodo(task.id));
+
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            li.appendChild(delBtn);
+            list.appendChild(li);
+        });
+    }
+
+    if (stats) {
+        const done = todos.filter(t => t.done).length;
+        stats.textContent = todos.length > 0
+            ? `Выполнено: ${done} / ${todos.length}`
+            : "";
+    }
+}
+
+function addTodo(text) {
+    const task = {
+        id: Date.now(),
+        text: text,
+        done: false
+    };
+    todos.push(task);
+    saveTodos();
+    renderTodos();
+}
+
+function deleteTodo(id) {
+    todos = todos.filter(t => t.id !== id);
+    saveTodos();
+    renderTodos();
+}
+
+function toggleTodo(id) {
+    const task = todos.find(t => t.id === id);
+    if (task) {
+        task.done = !task.done;
+        saveTodos();
+        renderTodos();
+    }
+}
+
+async function fetchSampleTasks() {
+    const btn = document.getElementById("loadSampleTasksBtn");
+    const loadingMsg = document.getElementById("todoLoadingMsg");
+    const errorEl = document.getElementById("todoError");
+
+    if (btn) btn.disabled = true;
+    if (loadingMsg) loadingMsg.style.display = "block";
+    if (errorEl) errorEl.textContent = "";
+
+    try {
+        const response = await fetch("https://jsonplaceholder.typicode.com/todos?_limit=5");
+        if (!response.ok) throw new Error(`Ошибка сервера: ${response.status}`);
+
+        const data = await response.json();
+
+        const added = await new Promise((resolve) => {
+            let count = 0;
+            data.forEach(item => {
+                const alreadyExists = todos.some(t => t.text === item.title);
+                if (!alreadyExists) {
+                    todos.push({ id: Date.now() + Math.random(), text: item.title, done: item.completed });
+                    count++;
+                }
+            });
+            saveTodos();
+            resolve(count);
+        });
+
+        renderTodos();
+        if (errorEl) {
+            errorEl.style.color = "#2e7d32";
+            errorEl.textContent = `✅ Загружено ${added} новых задач`;
+            setTimeout(() => {
+                if (errorEl) { errorEl.textContent = ""; errorEl.style.color = "#e74c3c"; }
+            }, 3000);
+        }
+    } catch (err) {
+        if (errorEl) errorEl.textContent = `❌ Ошибка загрузки: ${err.message}`;
+    } finally {
+        if (loadingMsg) loadingMsg.style.display = "none";
+        if (btn) btn.disabled = false;
+    }
+}
+
+function openTodoModal() {
+    const modal = document.getElementById("todoModal");
+    if (modal) {
+        modal.classList.add("active");
+        renderTodos();
+    }
+}
+
+function closeTodoModal() {
+    const modal = document.getElementById("todoModal");
+    if (modal) modal.classList.remove("active");
+}
+
+function initTodoList() {
+    const todoForm = document.getElementById("todoForm");
+    const todoInput = document.getElementById("todoInput");
+    const errorEl = document.getElementById("todoError");
+    const closeTodoBtn = document.getElementById("closeTodoModal");
+    const loadSampleBtn = document.getElementById("loadSampleTasksBtn");
+
+    if (todoForm) {
+        todoForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const value = todoInput ? todoInput.value.trim() : "";
+
+            if (!value) {
+                if (errorEl) errorEl.textContent = "⚠️ Задача не может быть пустой!";
+                if (todoInput) todoInput.classList.add("input-error");
+                return;
+            }
+            if (value.length < 3) {
+                if (errorEl) errorEl.textContent = "⚠️ Задача должна быть не менее 3 символов!";
+                if (todoInput) todoInput.classList.add("input-error");
+                return;
+            }
+
+            if (errorEl) errorEl.textContent = "";
+            if (todoInput) {
+                todoInput.classList.remove("input-error");
+                todoInput.value = "";
+            }
+            addTodo(value);
+        });
+
+        if (todoInput) {
+            todoInput.addEventListener("input", () => {
+                if (errorEl) errorEl.textContent = "";
+                todoInput.classList.remove("input-error");
+            });
+        }
+    }
+
+    if (closeTodoBtn) {
+        closeTodoBtn.addEventListener("click", closeTodoModal);
+    }
+
+    if (loadSampleBtn) {
+        loadSampleBtn.addEventListener("click", fetchSampleTasks);
+    }
+
+    const todoNavLink = document.getElementById("todoNavLink");
+    if (todoNavLink) {
+        todoNavLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            openTodoModal();
+        });
+    }
+}
+
+// ========== ОТЗЫВЫ ==========
+const defaultReviews = [
+    { id: 1, name: "Айгерим К.", text: "Заказала золотое кольцо — просто восторг! Качество на высоте, доставили быстро. Рекомендую всем!", rating: 5, date: "12 мая 2026" },
+    { id: 2, name: "Мария С.", text: "Браслет с фианитами превзошёл все ожидания. Камни сияют невероятно, упаковка была красивой.", rating: 5, date: "3 мая 2026" },
+    { id: 3, name: "Алина Т.", text: "Серьги с жемчугом — элегантные и нежные. Ношу каждый день, подруги завидуют!", rating: 4, date: "28 апр 2026" },
+    { id: 4, name: "Дмитрий В.", text: "Купил подвеску-сердце для жены. Она была в восторге. Хорошее соотношение цены и качества.", rating: 4, date: "20 апр 2026" }
+];
+
+let reviews = JSON.parse(localStorage.getItem("luxuryReviews")) || defaultReviews;
+
+function saveReviews() {
+    localStorage.setItem("luxuryReviews", JSON.stringify(reviews));
+}
+
+function getStars(rating) {
+    return "⭐".repeat(Number(rating));
+}
+
+function renderReviews() {
+    const container = document.getElementById("reviewsContainer");
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (reviews.length === 0) {
+        container.innerHTML = "<p style='text-align:center; color:#bbb; grid-column:1/-1; padding:20px;'>Отзывов пока нет. Будьте первым!</p>";
+        return;
+    }
+
+    reviews.forEach(review => {
+        const card = document.createElement("div");
+        card.classList.add("review-card");
+
+        const initial = escapeHtml(review.name).charAt(0).toUpperCase();
+        const isOwner = currentUser && review.userId && currentUser.id === review.userId;
+
+        card.innerHTML = `
+            ${isOwner ? `<button class="review-delete-btn" data-id="${review.id}" title="Удалить мой отзыв">✕</button>` : ""}
+            <div class="review-card-top">
+                <div class="review-avatar">${initial}</div>
+                <div>
+                    <div class="review-author">${escapeHtml(review.name)}</div>
+                    <div class="review-stars">${getStars(review.rating)}</div>
+                </div>
+            </div>
+            <p class="review-body">${escapeHtml(review.text)}</p>
+            <div class="review-date">${escapeHtml(review.date)}</div>
+        `;
+
+        if (isOwner) {
+            card.querySelector(".review-delete-btn").addEventListener("click", function () {
+                const idToDelete = parseInt(this.getAttribute("data-id"));
+                if (confirm("Удалить ваш отзыв?")) {
+                    reviews = reviews.filter(r => r.id !== idToDelete);
+                    saveReviews();
+                    renderReviews();
+                }
+            });
+        }
+
+        container.appendChild(card);
+    });
+}
+
+function initReviews() {
+    renderReviews();
+
+    const nameField = document.getElementById("reviewName");
+    if (nameField && currentUser) {
+        nameField.value = currentUser.name;
+    }
+
+    const reviewForm = document.getElementById("reviewForm");
+    if (!reviewForm) return;
+
+    reviewForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const nameInput = document.getElementById("reviewName");
+        const textInput = document.getElementById("reviewText");
+        const ratingInput = document.getElementById("reviewRating");
+        const nameError = document.getElementById("reviewNameError");
+        const textError = document.getElementById("reviewTextError");
+
+        let valid = true;
+
+        const name = nameInput ? nameInput.value.trim() : "";
+        const text = textInput ? textInput.value.trim() : "";
+        const rating = ratingInput ? ratingInput.value : "5";
+
+        if (!name) {
+            if (nameError) nameError.textContent = "⚠️ Введите ваше имя";
+            if (nameInput) nameInput.classList.add("input-error");
+            valid = false;
+        } else if (name.length < 2) {
+            if (nameError) nameError.textContent = "⚠️ Имя должно быть не менее 2 символов";
+            if (nameInput) nameInput.classList.add("input-error");
+            valid = false;
+        } else {
+            if (nameError) nameError.textContent = "";
+            if (nameInput) nameInput.classList.remove("input-error");
+        }
+
+        if (!text) {
+            if (textError) textError.textContent = "⚠️ Напишите ваш отзыв";
+            if (textInput) textInput.classList.add("input-error");
+            valid = false;
+        } else if (text.length < 10) {
+            if (textError) textError.textContent = "⚠️ Отзыв должен быть не менее 10 символов";
+            if (textInput) textInput.classList.add("input-error");
+            valid = false;
+        } else {
+            if (textError) textError.textContent = "";
+            if (textInput) textInput.classList.remove("input-error");
+        }
+
+        if (!valid) return;
+
+        const today = new Date();
+        const dateStr = today.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+
+        const newReview = {
+            id: Date.now(),
+            name: name,
+            text: text,
+            rating: rating,
+            date: dateStr,
+            userId: currentUser ? currentUser.id : null
+        };
+
+        reviews.unshift(newReview);
+        saveReviews();
+        renderReviews();
+
+        if (nameInput) nameInput.value = currentUser ? currentUser.name : "";
+        if (textInput) textInput.value = "";
+        if (ratingInput) ratingInput.value = "5";
+
+        const formWrap = document.querySelector(".review-form-wrap");
+        if (formWrap) {
+            formWrap.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        const submitBtn = document.querySelector(".review-submit-btn");
+        if (submitBtn) {
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = "✅ Отзыв отправлен!";
+            submitBtn.disabled = true;
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2500);
+        }
+    });
+
+    const nameInput = document.getElementById("reviewName");
+    const textInput = document.getElementById("reviewText");
+    if (nameInput) {
+        nameInput.addEventListener("input", () => {
+            document.getElementById("reviewNameError").textContent = "";
+            nameInput.classList.remove("input-error");
+        });
+    }
+    if (textInput) {
+        textInput.addEventListener("input", () => {
+            document.getElementById("reviewTextError").textContent = "";
+            textInput.classList.remove("input-error");
+        });
+    }
+}
